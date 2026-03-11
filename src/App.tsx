@@ -1,34 +1,29 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
+import CanvasShowcase from './CanvasShowcase' // 1. 아까 만든 컴포넌트 임포트
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
+    <div className="App">
+      {/* 상단 헤더 영역 */}
+      <header style={{ padding: '2rem 0' }}>
+        <h1 style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>
+          AssemblyScript + React Canvas
+        </h1>
+        <p style={{ color: '#888' }}>
+          고성능 WebAssembly 엔진으로 구동되는 캔버스 렌더링
         </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+      </header>
+
+      {/* 메인 캔버스 영역 */}
+      <main style={{ display: 'flex', justifyContent: 'center', padding: '1rem' }}>
+        <CanvasShowcase />
+      </main>
+
+      {/* 하단 정보 영역 */}
+      <footer style={{ marginTop: '3rem', opacity: 0.6, fontSize: '0.9rem' }}>
+        <p>Built with Vite + React + AssemblyScript</p>
+      </footer>
+    </div>
   )
 }
 
